@@ -7,15 +7,17 @@ load_dotenv(override=True)
 
 from deepagents import create_deep_agent
 from langchain_openai import ChatOpenAI
+import os
 
+ollama_host_openai = os.getenv("OLLAMA_HOST_OPENAI") # ok,这个网址已经配置到系统环境变量
 
 model = ChatOpenAI(
     # model="lfm3:1.7b", #不会拆分
     # model="gemma4:12b", # 不会拆分或者拆分的不好
-    # model="bzwear/gemma-prism:v2-q4", #ok，会拆分
-    model="qwen3.5:9b",
+    model="bzwear/gemma-prism:v2-q4", #ok，会拆分
+    # model="qwen3.5:9b", # 也不行
     api_key="ollama",
-    base_url="http://localhost:11434/v1"
+    base_url=ollama_host_openai
 )
 
 deep_agent = create_deep_agent(

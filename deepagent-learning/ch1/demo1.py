@@ -1,14 +1,16 @@
 from dotenv import load_dotenv
 load_dotenv(override=True)
 
+import os
 from deepagents import create_deep_agent
 from langchain_openai import ChatOpenAI
 
-
+ollama_host_openai = os.getenv("OLLAMA_HOST_OPENAI") # ok,这个网址已经配置到系统环境变量
+print(ollama_host_openai)
 model = ChatOpenAI(
     model="lfm3:1.7b",
     api_key="ollama",
-    base_url="http://localhost:11434/v1"
+    base_url=ollama_host_openai
 )
 
 

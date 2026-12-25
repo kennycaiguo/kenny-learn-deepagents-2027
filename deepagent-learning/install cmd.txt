@@ -1,0 +1,13 @@
+# 用python3.13版本创建虚拟环境
+conda create -n deepagents2 python=3.13
+# 安装deepagents，此时会安装合适版本的langchain和langgraph还有deepagents扩展包
+pip install "deepagents>=0.7.50" langchain-openai python-dotenv langchain-ollama "deepagents[quickjs,video]"
+# 安装langgraph-cli
+pip install langgraph-cli
+# 安装langgraph-api
+pip install -U "langgraph-cli[inmem]"
+# 安装colorama
+pip install colorama
+
+
+

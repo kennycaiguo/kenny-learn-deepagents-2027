@@ -2,64 +2,51 @@
 
 以下为你提供 **Python（推荐）** 与 **JavaScript/TypeScript** 两套环境的完整搭建步骤。
 
-方案一：Python 环境搭建（推荐 `uv`）
+## 方案一：Python 环境搭建
 
 [Deep Agents](https://docs.langchain.com/oss/python/deepagents/quickstart) 要求 **Python 3.11+**（支持 3.11 ～ 3.14）。
 
-1. 初始化项目与虚拟环境
-
-bash
+### 使用conda创建一个基于python3.13的虚拟环境
 
 ```
-# 创建项目目录并初始化
-mkdir my-deep-agent && cd my-deep-agent
-uv init --python 3.12
+conda create -n deepagents2 python=3.13
 ```
 
- 
-
-*(若未使用 `uv`，可用 `python -m venv .venv` 创建虚拟环境并激活)*
-
-2. 安装核心依赖
-
-安装 `deepagents` 时会自动安装 `langchain`（1.x）、`langchain-core`、`langgraph`、`langsmith` 以及主流模型集成包。建议同时安装 `python-dotenv` 管理密钥： [[1](https://zread.ai/langchain-ai/deepagents/2-quick-start), [2](https://segmentfault.com/a/1190000047541813)]
-
-bash
+### 安装核心库
 
 ```
-# 使用 uv 安装（自动锁定版本并安装核心依赖）
-uv add "deepagents>=0.7.50" langchain-openai python-dotenv
-
-# 或者使用 pip 安装
-pip install "deepagents>=0.7.50" langchain-openai python-dotenv
+# 安装deepagents，此时会安装合适版本的langchain和langgraph还有deepagents扩展包
+pip install "deepagents>=0.7.50" langchain-openai python-dotenv langchain-ollama "deepagents[quickjs,video]"
+# 安装langgraph-cli
+pip install langgraph-cli
+# 安装langgraph-api
+pip install -U "langgraph-cli[inmem]"
+# 安装colorama
+pip install colorama
 ```
 
- 
 
-- 
 
-- **按需安装扩展包.** 若需本地 QuickJS 代码沙箱或视频处理，可安装 `uv add "deepagents[quickjs,video]"`；若需联网搜索工具可补充 `uv add tavily-python`。 [[1](https://github.com/datawhalechina/deepagents-in-action/blob/main/content/ch02-quickstart.md), [2](https://zread.ai/langchain-ai/deepagents/2-quick-start)]
-- 
+- ### 配置环境变量（`.env`）
 
-- 配置环境变量（`.env`）
-
-在项目根目录创建 `.env` 文件，配置大模型 API Key（兼容 OpenAI 接口的国内/中转服务或官方 Key 均可）及可选的 [LangSmith](https://smith.langchain.com/) 追踪： [[1](https://docs.langchain.com/oss/python/deepagents/quickstart), [2](https://github.com/datawhalechina/deepagents-in-action/blob/main/content/ch02-quickstart.md)]
+在项目根目录创建 `.env` 文件，配置大模型 API Key（兼容 OpenAI 接口的国内/中转服务或官方 Key 均可）及可选的 [LangSmith](https://smith.langchain.com/) 追踪： 
 
 env
 
 ```
-OPENAI_API_KEY="your-api-key"
-OPENAI_BASE_URL="https://openai.com" # 如使用中转或国内兼容接口可替换
-
 # 可选：开启 LangSmith 监控调试（强烈推荐用于观察子 Agent 调用）
 LANGSMITH_TRACING=true
 LANGSMITH_API_KEY="your-langsmith-key"
 LANGSMITH_PROJECT="deep-agent-dev"
+LANGSMITH_ENDPOINT=https://api.smith.LangChain.com
+#LANGSMITH_PROJECT=deepagent-learning #设置了agentid和agent名称后，就不需要设置LANGSMITH_PROJECT否则会有冲突
+LANGSMITH_AGENT_ID=dagent1 #需要在langsmith页面上面创建
+LANGSMITH_AGENT_ENVIRONMENT=local
 ```
 
  
 
-4. 最小化验证脚本（`main.py`）
+### 最小化验证脚本（`main.py`）
 
 运行以下代码，验证三层框架（LangChain 模型初始化 + LangGraph 状态检查点 + Deep Agents 规划与虚拟文件系统）是否正常协同：
 
@@ -84,7 +71,7 @@ print(res["messages"][-1].content)
 
 运行 `uv run main.py`，若能看到 Agent 拆解任务并将内容写入虚拟文件系统，说明环境搭建成功。 [[1](https://docs.langchain.com/oss/python/deepagents/overview), [2](https://zread.ai/langchain-ai/deepagents/2-quick-start)]
 
-方案二：Node.js / TypeScript 环境搭建
+## 方案二：Node.js / TypeScript 环境搭建
 
 如果你需要在前端或 Node.js 服务中开发，可直接安装 [deepagentsjs](https://github.com/langchain-ai/deepagentsjs)。 [[1](https://github.com/langchain-ai/deepagentsjs)]
 
